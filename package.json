@@ -1,0 +1,22 @@
+{
+  "name": "playwright-practice",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Koibarr/playwright-practice.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Koibarr/playwright-practice/issues"
+  },
+  "homepage": "https://github.com/Koibarr/playwright-practice#readme",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12"
+  }
+}
