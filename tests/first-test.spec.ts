@@ -33,3 +33,23 @@ test.describe('suite 2', () => {
 */
 })
 
+test('locator syntax rule', async({page}) => {
+    //Tag Name
+    page.locator('input');
+    //ID
+    page.locator('#inputEmail1');
+    //Class Name
+    page.locator('.shape-rectangle');
+    //Attribute
+    page.locator('[placeholder="Email"]');
+    //class value full
+    page.locator('[class="input-class input-class-active status-basic"]');
+    //combine selector
+    page.locator('input[placeholder="Email"][nbinput]');
+    //xpath (not recommended)
+    page.locator('//*[@id="Email1"]');
+    //partial text match
+    page.locator(':text("Using")');
+    //exact text match
+    page.locator(':text-is("Using the grid")');
+})
