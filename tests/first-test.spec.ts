@@ -2,8 +2,11 @@ import {test} from '@playwright/test'
 
 test.beforeEach(async ({page}) => {
     await page.goto('https://playground.bondaracademy.com/')
+    await page.getByText('Forms').click()
+    await page.getByText('Form Layouts').click()
 })
 
+/*
 test.describe('suite 1', () => {
     test.beforeEach(async ({page}) => {
         await page.getByText('Forms').click()
@@ -31,7 +34,7 @@ test.describe('suite 2', () => {
         await page.getByText('Datepicker').click()
     })
 */
-})
+//})
 
 test('locator syntax rule', async({page}) => {
     //Tag Name
@@ -52,4 +55,19 @@ test('locator syntax rule', async({page}) => {
     page.locator(':text("Using")');
     //exact text match
     page.locator(':text-is("Using the grid")');
+})
+
+test('User facing/visible locators', async({page}) => {
+    await page.getByRole('button', {name: "Sign in"}).first().click();
+    await page.getByRole('textbox', {name: "Email"}).first().click();
+
+    await page.getByLabel('Email').first().click();
+
+    await page.getByPlaceholder('Jane Doe').click();
+
+    await page.getByText('Using the grid').click();
+
+    await page.getByTestId('inputEmail1').fill('test@test.com');
+
+    await page.getByTitle('IoT Dashboard').click();
 })
