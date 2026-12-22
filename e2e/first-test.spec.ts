@@ -1,4 +1,4 @@
-import {test} from '@playwright/test'
+import {test, expect} from '@playwright/test'
 
 test.beforeEach(async ({page}) => {
     await page.goto('https://playground.bondaracademy.com/')
@@ -48,7 +48,7 @@ test('locator syntax rule', async({page}) => {
     //class value full
     page.locator('[class="input-class input-class-active status-basic"]');
     //combine selector
-    page.locator('input[placeholder="Email"][nbinput]');
+    page.locator('input[placeholder="Email"][nb-input]');
     //xpath (not recommended)
     page.locator('//*[@id="Email1"]');
     //partial text match
@@ -95,3 +95,23 @@ test('locating parent elements', async({page}) => {
 
     await page.getByText('Using the Grid').locator('...').getByRole('button').click();
 })
+
+
+test('Reusing the locators', async({page}) => {
+    //await page.locator('nb-card').filter({hasText: "Basic form"}).getByLabel('Email').fill('test@test.com');
+    //await page.locator('nb-card').filter({hasText: "Basic form"}).getByLabel('Password').fill('Playwright');
+    //await page.locator('nb-card').filter({hasText: "Basic form"}).locator('nb-checkbox').click();
+    //await page.locator('nb-card').filter({hasText: "Basic form"}).getByRole('button').click();
+    
+    //create a reusable locator for the basic form to clean up the code
+    const basicFormSection = page.locator('nb-card').filter({hasText: "Basic form"});
+    const emailInputField = basicFormSection.getByLabel('Email');
+
+    await emailInputField.fill('test@test.com');
+    await basicFormSection.getByLabel('Password').fill('Playwright');
+    await basicFormSection.locator('nb-checkbox').click();
+    await basicFormSection.getByRole('button').click();
+
+    await expect(emailInputField).toHaveValue('test@test.com');
+})
+
